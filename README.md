@@ -114,3 +114,24 @@ Once started, visit:
 - **OpenAPI JSON:** [http://localhost:3001/v3/api-docs](http://localhost:3001/v3/api-docs)
 - **Health Check:** [http://localhost:3001/api/v1/health](http://localhost:3001/api/v1/health)
 - **System Status:** [http://localhost:3001/api/v1/system/status](http://localhost:3001/api/v1/system/status)
+
+---
+
+## Deploying to Vercel
+
+Import the repository into Vercel and leave the project root set to the repository root. The included `vercel.json` builds the Vite frontend and deploys the Fastify API as a serverless function under `/api/*`.
+
+Configure these Vercel environment variables for every environment you deploy:
+
+- `DATABASE_URL`: connection string for a reachable PostgreSQL database.
+- `JWT_SECRET`: a private secret of at least 32 characters.
+- `PGSSL`: set to `true` if your PostgreSQL provider requires TLS.
+
+Run the backend migrations once against that database before using the deployed app:
+
+```bash
+npm ci --prefix backend
+npm run migrate --prefix backend
+```
+
+The deployed API is available at `/api/v1`; verify it at `/api/v1/health`. Vercel deployments do not run the local Vite development proxy, so the API and frontend must be deployed together using the repository-root configuration.
